@@ -248,6 +248,21 @@ h2 em{font-size:1.08em;letter-spacing:-.01em;color:var(--blue)}
 .school{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:6px;background:var(--night);color:var(--amber);font-size:12.5px;font-weight:700;letter-spacing:.04em}
 .mention{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--amber);color:var(--night);font-size:13px;font-weight:600}
 
+
+/* Projet mis en avant */
+.project.featured{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);padding:clamp(26px,4vw,40px)}
+.feat-list{margin:0 0 6px;padding:0;list-style:none}
+.feat-list li{position:relative;padding:9px 0 9px 22px;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px;line-height:1.55}
+.feat-list li:first-child{border-top:none;padding-top:2px}
+.feat-list li::before{content:"";position:absolute;left:2px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.feat-list li:first-child::before{top:11px}
+.feat-side{display:flex;flex-direction:column;gap:12px}
+.feat-side p{margin:0;font-size:15px}
+.feat-kpis{display:grid;gap:10px;margin-bottom:6px}
+.feat-kpis div{padding:16px 20px;border-radius:var(--r-md);background:var(--night);color:var(--ivory)}
+.feat-kpis strong{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;color:var(--amber)}
+.feat-kpis span{font-size:14px;color:rgba(246,243,236,.75)}
+
 /* ---------- Apparition au défilement ---------- */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
@@ -274,6 +289,7 @@ h2 em{font-size:1.08em;letter-spacing:-.01em;color:var(--blue)}
   .process li:nth-child(-n+2){border-top:none!important}
   .case-split{grid-template-columns:1fr}
   .missions,.projects,.repere-grid{grid-template-columns:1fr}
+  .project.featured{grid-template-columns:1fr}
   .data-top{grid-template-columns:1fr}
   .uses{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}

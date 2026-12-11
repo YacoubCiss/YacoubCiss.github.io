@@ -306,9 +306,34 @@
     <div class="section-head reveal">
       <p class="label">Projets</p>
       <h2 id="t-proj">Projets de Master, <em>du code à la conclusion.</em></h2>
-      <p class="section-intro">Réalisés pendant le Master Data Science de l’Université Clermont Auvergne, la plupart en binôme avec Akbar Fahardine, sur des données publiques. Les notebooks complets sont sur GitHub.</p>
+      <p class="section-intro">Un projet de provisionnement du Master 2 Actuariat-Finance de l’UCO, puis les projets du Master Data Science de l’Université Clermont Auvergne, la plupart en binôme avec Akbar Fahardine, sur des données publiques. Les notebooks sont sur GitHub.</p>
     </div>
     <div class="projects">
+      <article class="project featured reveal">
+        <div class="feat-main">
+          <p class="proj-meta">Excel · Chain-Ladder · Bornhuetter-Ferguson · provisionnement non-vie · M2 Actuariat-Finance</p>
+          <h3>Provisionnement non-vie : la compagnie ASSURAUTO</h3>
+          <p><b>Question.</b> Quelle provision constituer au 31/12/2022 pour les sinistres d’une compagnie d’assurance auto (responsabilité civile et dommages), à partir de quatre triangles de charges et de règlements sur 15 ans, alors que l’inflation est fortement remontée en 2022 ?</p>
+          <p><b>Méthode.</b></p>
+          <ul class="feat-list">
+            <li>Chain-Ladder appliqué aux quatre triangles (RCA et DA, charges et règlements) avec des facteurs pondérés.</li>
+            <li>Hypothèse de linéarité validée sur les charges DA par des régressions avec test sur la constante, puis exclusion des coefficients atypiques repérés sur les nuages de points (CC plots).</li>
+            <li>Retraitement de l’inflation : incréments déflatés en euros 2022, projection, puis réinflation des paiements futurs avec les taux 2023 à 2028.</li>
+            <li>Bornhuetter-Ferguson sur les charges RCA, puis primes acquises et PPNA au prorata mensuel et au nombre de jours, avec la provision pour risques en cours.</li>
+            <li>Un classeur Excel à formules actives, où les exclusions se modifient case par case.</li>
+          </ul>
+        </div>
+        <div class="feat-side">
+          <div class="feat-kpis">
+            <div><strong>192,2 M€</strong><span>PSAP règlements RCA, Chain-Ladder classique</span></div>
+            <div><strong>255,7 M€</strong><span>avec exclusions et inflation, soit +33 %</span></div>
+            <div><strong>306,9 M€</strong><span>avec 20 % de frais de gestion</span></div>
+          </div>
+          <p>Les charges RCA donnent des IBNR négatifs, signe de dossiers sur-évalués à l’ouverture, qu’on ne peut pas comptabiliser tels quels.</p>
+          <p><b>Ce que j’en retiens.</b> L’écart entre les méthodes tient surtout à deux choix : la base de départ de l’inflation (cumul déflaté ou dernier paiement réel) et la liste des coefficients exclus. Ce sont eux qui font passer la PSAP règlements RCA de 192 M€ à 256 M€.</p>
+          <p><b>Ma démarche.</b> J’ai suivi la méthode du cours et des exercices corrigés, puis comparé mes résultats à ceux de camarades qui avaient fait d’autres choix. J’ai documenté l’écart plutôt que de forcer un chiffre unique.</p>
+        </div>
+      </article>
       <article class="project reveal">
         <p class="proj-meta">Python · lifelines · en binôme</p>
         <h3>Analyse de survie : la désertion bancaire</h3>

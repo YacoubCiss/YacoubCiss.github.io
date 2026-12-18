@@ -60,7 +60,7 @@
       <div class="metric reveal"><dt>chez AXA France, en alternance</dt><dd><span class="count" data-to="3">3</span> ans</dd></div>
       <div class="metric reveal" style="--d:.06s"><dt>de capitaux décès en attente identifiés</dt><dd><span class="count" data-to="160">160</span> M€</dd></div>
       <div class="metric reveal" style="--d:.12s"><dt>gagnées par mois, au plus, sur les reportings</dt><dd><span class="count" data-to="40">40</span> h</dd></div>
-      <div class="metric reveal" style="--d:.18s"><dt>expériences en entreprise depuis 2023, et 4 projets de Master</dt><dd><span class="count" data-to="4">4</span></dd></div>
+      <div class="metric reveal" style="--d:.18s"><dt>expériences en entreprise depuis 2023, et 6 projets de Master</dt><dd><span class="count" data-to="4">4</span></dd></div>
     </dl>
   </div>
 </section>
@@ -306,7 +306,7 @@
     <div class="section-head reveal">
       <p class="label">Projets</p>
       <h2 id="t-proj">Projets de Master, <em>du code à la conclusion.</em></h2>
-      <p class="section-intro">Un projet de provisionnement du Master 2 Actuariat-Finance de l’UCO, puis les projets du Master Data Science de l’Université Clermont Auvergne, la plupart en binôme avec Akbar Fahardine, sur des données publiques. Les notebooks sont sur GitHub.</p>
+      <p class="section-intro">Deux projets de provisionnement du Master 2 Actuariat-Finance de l’UCO, l’un pour calculer la réserve, l’autre pour mesurer son incertitude, puis les projets du Master Data Science de l’Université Clermont Auvergne, la plupart en binôme avec Akbar Fahardine, sur des données publiques. Les notebooks sont sur GitHub.</p>
     </div>
     <div class="projects">
       <article class="project featured reveal">
@@ -332,6 +332,31 @@
           <p>Les charges RCA donnent des IBNR négatifs, signe de dossiers sur-évalués à l’ouverture, qu’on ne peut pas comptabiliser tels quels.</p>
           <p><b>Ce que j’en retiens.</b> L’écart entre les méthodes tient surtout à deux choix : la base de départ de l’inflation (cumul déflaté ou dernier paiement réel) et la liste des coefficients exclus. Ce sont eux qui font passer la PSAP règlements RCA de 192 M€ à 256 M€.</p>
           <p><b>Ma démarche.</b> J’ai suivi la méthode du cours et des exercices corrigés, puis comparé mes résultats à ceux de camarades qui avaient fait d’autres choix. J’ai documenté l’écart plutôt que de forcer un chiffre unique.</p>
+        </div>
+      </article>
+      <article class="project featured reveal">
+        <div class="feat-main">
+          <p class="proj-meta">Excel · Merz &amp; Wüthrich · Chain-Ladder · provisionnement non-vie · M2 Actuariat-Finance</p>
+          <h3>Volatilité à un an des réserves : méthode de Merz &amp; Wüthrich</h3>
+          <p><b>Question.</b> Une réserve Chain-Ladder donne un montant unique, mais de combien peut-il bouger d’ici un an, quand on observe une nouvelle diagonale du triangle ? Cette volatilité à un an est celle qui sert à calibrer le risque de réserve sous Solvabilité II.</p>
+          <p><b>Méthode.</b></p>
+          <ul class="feat-list">
+            <li>Triangle de charges cumulé de 6 années de survenance et 6 années de développement ; les règlements incrémentaux servent à déduire les provisions dossier/dossier.</li>
+            <li>Cadences de développement estimées par la moyenne pondérée, sans retraitement, puis paramètres d’échelle σ²(j).</li>
+            <li>Variances de chaque cadence et de chaque coefficient individuel, puis facteurs d’écrasement β(j), qui ne retiennent que la part du risque réalisée dans les douze prochains mois.</li>
+            <li>Propagation de la variance sur le bas du triangle, erreur d’estimation et erreur de processus, jusqu’à l’écart type par année de survenance et au total.</li>
+            <li>Un classeur Excel à formules actives, vérifié avec la correction de l’exercice fait en cours.</li>
+          </ul>
+        </div>
+        <div class="feat-side">
+          <div class="feat-kpis">
+            <div><strong>510 266 €</strong><span>réserve Chain-Ladder totale</span></div>
+            <div><strong>112 359 €</strong><span>écart type à un an, soit 22,0 % de la réserve</span></div>
+            <div><strong>39,7 %</strong><span>de volatilité sur la dernière année de survenance (écart type de 111 138 €)</span></div>
+          </div>
+          <p><b>Ce que j’en retiens.</b> L’essentiel du risque vient de la dernière année de survenance, qui n’a qu’un point observé. Les années anciennes sont bien plus stables : 4,1 % en 2014, 2,8 % en 2015.</p>
+          <p><b>Limites.</b> Six années d’historique seulement pour estimer σ²(j), et un dernier paramètre obtenu par approximation. La méthode mesure la volatilité à un an, pas à l’ultime, qui est l’objet de la méthode de Mack.</p>
+          <p><b>Données.</b> Triangle pédagogique fourni pour le cours, pas un portefeuille réel.</p>
         </div>
       </article>
       <article class="project reveal">
